@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "switchboard": {
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/bin/mcp-switchboard",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

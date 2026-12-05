@@ -1,0 +1,18 @@
+{
+  "name": "mcp-switchboard",
+  "displayName": "MCP Switchboard",
+  "version": "1.0.0",
+  "description": "Manage MCP server profiles, monitor context-token overhead, preview dry-run config diffs, roll back safely, and sync MCP servers across Antigravity, Claude Code, Cursor, and Codex.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open MCP Switchboard and show my active MCP servers across all agents",
+    "Preview switching to the Minimal / Fast MCP profile and tell me how many context tokens it saves",
+    "Sync my Antigravity MCP servers to Claude Code and Cursor with a dry-run diff first"
+  ],
+  "author": {
+    "name": "Oğuzhan Yıldırım",
+    "url": "https://github.com/oguzhan-yildirim"
+  },
+  "homepage": "https://github.com/oguzhan-yildirim/mcp-switchboard",
+  "repository": "https://github.com/oguzhan-yildirim/mcp-switchboard.git"
+}
