@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" role="img" aria-label="MCP Switchboard One-Click Profiles, Dry-Run Diffs and Rollback Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="320" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="26" cy="24" r="5" fill="#ef4444" opacity="0.85"/>
+  <circle cx="44" cy="24" r="5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="62" cy="24" r="5" fill="#22c55e" opacity="0.85"/>
+  <text x="86" y="28" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">mcp-switchboard preview minimal-coding --targets=claude,codex,cursor</text>
+  <rect x="742" y="13" width="158" height="22" rx="11" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+  <text x="821" y="28" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">v1.0.0 · 0600 SAFE</text>
+  <line x1="0" y1="44" x2="920" y2="44" stroke="#1f2937" stroke-width="1"/>
+
+  <rect x="20" y="58" width="420" height="242" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="36" y="82" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">1-Click Task Profiles (Zero Lost Env Secrets)</text>
+
+  <rect x="36" y="96" width="388" height="54" rx="8" fill="#132520" stroke="#22c55e"/>
+  <text x="48" y="116" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">● minimal-coding (ACTIVE)</text>
+  <text x="412" y="116" text-anchor="end" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">3,200 tok/turn</text>
+  <text x="48" y="136" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Enabled: github, filesystem, postgres · Saves 19,400 tok/turn</text>
+
+  <rect x="36" y="160" width="388" height="54" rx="8" fill="#131e33" stroke="#1e293b"/>
+  <text x="48" y="180" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">○ design-and-ui</text>
+  <text x="412" y="180" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">7,850 tok/turn</text>
+  <text x="48" y="200" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Enabled: figma, stitch, playwright, filesystem</text>
+
+  <rect x="36" y="224" width="388" height="54" rx="8" fill="#131e33" stroke="#1e293b"/>
+  <text x="48" y="244" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">○ full-stack-audit</text>
+  <text x="412" y="244" text-anchor="end" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">14,900 tok/turn</text>
+  <text x="48" y="264" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Enabled: supabase, mcp-xray, agent-blackbox, skill-doctor</text>
+
+  <rect x="456" y="58" width="444" height="242" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="472" y="82" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">Dry-Run Diff Preview &amp; Atomic Rollback Backups</text>
+
+  <rect x="472" y="96" width="412" height="122" rx="8" fill="#0b1120" stroke="#1e293b"/>
+  <text x="484" y="117" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Targets: ~/.claude.json · ~/.codex/config.toml · ~/.cursor/mcp.json</text>
+  <text x="484" y="140" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">- disable blender-mcp      (-6,800 tok/turn, kept in 0600 vault)</text>
+  <text x="484" y="160" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">- disable stitch-mcp       (-5,100 tok/turn, kept in 0600 vault)</text>
+  <text x="484" y="180" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">+ keep    github-mcp       (+1,900 tok/turn)</text>
+  <text x="484" y="202" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Net Delta: -11,900 tok/turn (-62% context tax)</text>
+
+  <rect x="472" y="228" width="412" height="54" rx="8" fill="#0f211c" stroke="#14532d"/>
+  <text x="484" y="249" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">✓ Snapshot backup created before atomic write</text>
+  <text x="484" y="267" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Non-destructive JSON/TOML sync · 1-click rollback anytime</text>
+</svg>
