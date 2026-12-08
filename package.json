@@ -1,16 +1,16 @@
 {
-  "name": "mcp-switchboard",
+  "name": "@oguzhan-yildirim/mcp-switchboard",
   "version": "1.0.0",
   "description": "One-click MCP server profiles, context-token budgeting, dry-run diffs, rollback backups, and cross-agent sync for Antigravity, Claude Code, Cursor, and Codex.",
   "type": "module",
   "license": "MIT",
   "author": {
-    "name": "O\u011fuzhan Y\u0131ld\u0131r\u0131m",
+    "name": "Oğuzhan Yıldırım",
     "url": "https://github.com/oguzhan-yildirim"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/oguzhan-yildirim/mcp-switchboard.git"
+    "url": "git+https://github.com/oguzhan-yildirim/mcp-switchboard.git"
   },
   "homepage": "https://github.com/oguzhan-yildirim/mcp-switchboard#readme",
   "bugs": {
@@ -31,7 +31,7 @@
     "ai-agents"
   ],
   "bin": {
-    "mcp-switchboard": "./dist/server.js"
+    "mcp-switchboard": "dist/server.js"
   },
   "files": [
     "dist",
@@ -79,5 +79,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/oguzhan-yildirim"
   }
 }
