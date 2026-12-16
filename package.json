@@ -1,6 +1,6 @@
 {
   "name": "@oguzhan-yildirim/mcp-switchboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "One-click MCP server profiles, context-token budgeting, dry-run diffs, rollback backups, and cross-agent sync for Antigravity, Claude Code, Cursor, and Codex.",
   "type": "module",
   "license": "MIT",
@@ -39,6 +39,7 @@
     "assets",
     "skills",
     "plugin.json",
+    "glama.json",
     "mcp_config.json",
     "README.md",
     "LICENSE",

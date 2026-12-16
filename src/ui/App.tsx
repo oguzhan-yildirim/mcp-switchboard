@@ -163,7 +163,7 @@ export const AppView: React.FC = () => {
   );
 
   const { app, isConnected, error: connectError } = useApp({
-    appInfo: { name: "MCP Switchboard", version: "1.0.0" },
+    appInfo: { name: "MCP Switchboard", version: "1.0.1" },
     capabilities: {},
     onAppCreated: (createdApp) => {
       createdApp.ontoolinput = () => {

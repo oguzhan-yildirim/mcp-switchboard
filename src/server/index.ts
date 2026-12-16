@@ -3,14 +3,12 @@ import { fileURLToPath } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { ALL_AGENTS, type AgentId } from "../shared/types.js";
 import { McpInventory } from "./inventory.js";
-import { createSwitchboardServer } from "./mcp-server.js";
+import { createSwitchboardServer, VERSION } from "./mcp-server.js";
 import { ProfilesEngine } from "./profiles.js";
 import { formatMaskedEnvBadge } from "./secrets.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-const VERSION = "1.0.0";
 
 function parseCliFlags(argv: string[]): {
   command?: string;

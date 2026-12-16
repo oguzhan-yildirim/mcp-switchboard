@@ -5,10 +5,32 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { describe, expect, it } from "vitest";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import {
+  APP_MIME_TYPE,
+  APP_TOOLS,
+  PUBLIC_TOOLS,
+  VERSION,
+  createSwitchboardServer,
+} from "../src/server/mcp-server.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
+const UI_EXTENSION_ID = "io.modelcontextprotocol/ui";
+const UI_CAPABILITIES = {
+  extensions: {
+    [UI_EXTENSION_ID]: {
+      mimeTypes: [APP_MIME_TYPE],
+    },
+  },
+};
+
+type ToolResult = {
+  content: Array<{ type?: string; text?: string }>;
+  structuredContent?: Record<string, unknown>;
+  isError?: boolean;
+};
 
 function createTempFixtureHome(): { root: string; homeDir: string; dataDir: string } {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "msb-mcp-e2e-"));
@@ -66,7 +88,7 @@ function createTempFixtureHome(): { root: string; homeDir: string; dataDir: stri
 }
 
 describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
-  it("exposes all tools, Antigravity UI entrypoints, ui:// resource, and masked state over stdio", async () => {
+  it("exposes all 13 tools, Antigravity UI entrypoints, ui:// resource, TDQS schemas, and masked state to UI-capable clients over stdio", async () => {
     const { root, homeDir, dataDir } = createTempFixtureHome();
     const transport = new StdioClientTransport({
       command: process.execPath,
@@ -76,30 +98,45 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
         `--home=${homeDir}`,
       ],
     });
-    const client = new Client({ name: "msb-test-client", version: "1.0.0" });
+    const client = new Client(
+      { name: "msb-test-client", version: VERSION },
+      { capabilities: UI_CAPABILITIES }
+    );
 
     try {
       await client.connect(transport);
+      await client.ping();
 
       const toolsRes = await client.listTools();
       const toolNames = toolsRes.tools.map((t) => t.name);
 
-      // Model tools
-      expect(toolNames).toContain("open_mcp_switchboard");
-      expect(toolNames).toContain("list_mcp_profiles");
-      expect(toolNames).toContain("preview_profile_switch");
-      expect(toolNames).toContain("apply_mcp_profile");
-      expect(toolNames).toContain("sync_mcp_across_agents");
+      // 5 public + 8 app_* = 13 tools
+      expect(toolNames).toHaveLength(PUBLIC_TOOLS.length + APP_TOOLS.length);
+      for (const name of [...PUBLIC_TOOLS, ...APP_TOOLS]) {
+        expect(toolNames).toContain(name);
+      }
 
-      // App-only tools
-      expect(toolNames).toContain("app_get_state");
-      expect(toolNames).toContain("app_save_profile");
-      expect(toolNames).toContain("app_delete_profile");
-      expect(toolNames).toContain("app_preview_apply");
-      expect(toolNames).toContain("app_apply_profile");
-      expect(toolNames).toContain("app_add_server");
-      expect(toolNames).toContain("app_rollback_backup");
-      expect(toolNames).toContain("app_refresh_inventory");
+      // Verify TDQS quality across all exposed tools: crisp title, description, annotations, and param descriptions
+      for (const tool of toolsRes.tools) {
+        expect(tool.title?.trim().length).toBeGreaterThan(3);
+        expect(tool.description?.trim().length).toBeGreaterThan(20);
+        expect(tool.annotations).toBeDefined();
+        expect(typeof tool.annotations?.readOnlyHint).toBe("boolean");
+        expect(typeof tool.annotations?.destructiveHint).toBe("boolean");
+        expect(typeof tool.annotations?.idempotentHint).toBe("boolean");
+        expect(typeof tool.annotations?.openWorldHint).toBe("boolean");
+
+        const props = (tool.inputSchema?.properties ?? {}) as Record<
+          string,
+          { description?: string }
+        >;
+        for (const [paramName, schema] of Object.entries(props)) {
+          expect(
+            schema.description?.trim().length,
+            `missing description for ${tool.name}.${paramName}`
+          ).toBeGreaterThan(10);
+        }
+      }
 
       // Verify Antigravity UI entrypoints on primary tool
       const primaryTool = toolsRes.tools.find((t) => t.name === "open_mcp_switchboard");
@@ -186,6 +223,32 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
     }
   });
 
+  it("exposes ONLY the 5 public tools to a generic headless client over stdio", async () => {
+    const { root, homeDir, dataDir } = createTempFixtureHome();
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: [
+        path.join(repoRoot, "dist/server.js"),
+        `--data-dir=${dataDir}`,
+        `--home=${homeDir}`,
+      ],
+    });
+    const client = new Client({ name: "glama-scanner", version: "1.0.0" });
+
+    try {
+      await client.connect(transport);
+      await client.ping();
+
+      const toolsRes = await client.listTools();
+      const toolNames = toolsRes.tools.map((t) => t.name);
+      expect(toolNames.sort()).toEqual([...PUBLIC_TOOLS].sort());
+      expect(toolNames.filter((n) => n.startsWith("app_"))).toEqual([]);
+    } finally {
+      await client.close();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("supports CLI subcommands (status, profiles, preview, apply, backups, --version, --help)", () => {
     const { root, homeDir, dataDir } = createTempFixtureHome();
     const serverBin = path.join(repoRoot, "dist/server.js");
@@ -197,7 +260,7 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
       );
 
     try {
-      expect(run(["--version"]).trim()).toBe("1.0.0");
+      expect(run(["--version"]).trim()).toBe("1.0.1");
       expect(run(["--help"])).toContain("mcp-switchboard");
 
       const statusOut = run(["status"]);
@@ -220,5 +283,121 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("app-only UI bridge tools are default-deny gated by client", () => {
+  const { root, homeDir, dataDir } = createTempFixtureHome();
+  const appHtmlPath = path.join(repoRoot, "dist/app.html");
+  const open: Array<() => Promise<void>> = [];
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  afterAll(async () => {
+    for (const close of open) await close();
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  async function connect(name: string, capabilities: Record<string, unknown> = {}) {
+    const { server } = createSwitchboardServer({ dataDir, homeDir, appHtmlPath });
+    const [ct, st] = InMemoryTransport.createLinkedPair();
+    await server.connect(st);
+    const client = new Client({ name, version: "1.0.0" }, { capabilities });
+    await client.connect(ct);
+    open.push(async () => {
+      await client.close();
+      await server.close();
+    });
+    // Round-trip once so the server has processed notifications/initialized.
+    await client.ping();
+    return { client, server };
+  }
+
+  const listToolNames = async (client: Client) =>
+    (await client.listTools()).tools.map((t) => t.name);
+
+  /** A disabled tool may surface as a thrown McpError or an isError result depending on the SDK. */
+  async function callOutcome(client: Client, name: string, args: Record<string, unknown>) {
+    try {
+      const r = (await client.callTool({ name, arguments: args })) as ToolResult;
+      return { isError: r.isError === true, text: r.content.map((c) => c.text ?? "").join("\n") };
+    } catch (e) {
+      return { isError: true, text: e instanceof Error ? e.message : String(e) };
+    }
+  }
+
+  it.each([
+    "claude-code",
+    "Codex",
+    "cursor-agent",
+    "gemini-cli-mcp-client",
+    "windsurf",
+    "cline",
+    "glama-scanner",
+    "unknown-agent",
+  ])("generic headless client %s sees ONLY the 5 public tools (0 app_* tools)", async (name) => {
+    const { client } = await connect(name);
+    const names = await listToolNames(client);
+    expect(names).toHaveLength(5);
+    expect(names.sort()).toEqual([...PUBLIC_TOOLS].sort());
+    expect(names.filter((n) => n.startsWith("app_"))).toEqual([]);
+  });
+
+  it("blocks headless clients from calling mutating or UI app_* tools while keeping public tools working", async () => {
+    for (const host of ["claude-code", "glama-scanner", "unknown-agent"]) {
+      const { client } = await connect(host);
+
+      const del = await callOutcome(client, "app_delete_profile", { id: "minimal-fast" });
+      expect(del.isError).toBe(true);
+      expect(del.text).toMatch(/disabled/i);
+
+      const rb = await callOutcome(client, "app_rollback_backup", { backupId: "fake-id" });
+      expect(rb.isError).toBe(true);
+      expect(rb.text).toMatch(/disabled/i);
+
+      const apply = await callOutcome(client, "app_apply_profile", { profileId: "minimal-fast" });
+      expect(apply.isError).toBe(true);
+      expect(apply.text).toMatch(/disabled/i);
+
+      const state = await callOutcome(client, "app_get_state", {});
+      expect(state.isError).toBe(true);
+      expect(state.text).toMatch(/disabled/i);
+
+      // Public tools remain callable
+      expect((await callOutcome(client, "list_mcp_profiles", {})).isError).toBe(false);
+    }
+  });
+
+  it("client advertising io.modelcontextprotocol/ui capability sees all 13 tools", async () => {
+    const { client, server } = await connect("claude-code", UI_CAPABILITIES);
+    expect(server.server.getClientCapabilities()?.extensions?.[UI_EXTENSION_ID]).toEqual({
+      mimeTypes: [APP_MIME_TYPE],
+    });
+    const names = await listToolNames(client);
+    expect(names).toHaveLength(13);
+    expect(names.sort()).toEqual([...PUBLIC_TOOLS, ...APP_TOOLS].sort());
+    expect((await callOutcome(client, "app_get_state", {})).isError).toBe(false);
+  });
+
+  it.each(["antigravity", "mcp-switchboard"])(
+    "known MCP App UI client %s sees all 13 tools without explicit extension capability",
+    async (name) => {
+      const { client } = await connect(name);
+      const names = await listToolNames(client);
+      expect(names).toHaveLength(13);
+      expect(names.sort()).toEqual([...PUBLIC_TOOLS, ...APP_TOOLS].sort());
+      expect((await callOutcome(client, "app_get_state", {})).isError).toBe(false);
+    }
+  );
+
+  it("MCP_SWITCHBOARD_FORCE_APP_TOOLS=1 exposes all 13 tools to headless clients", async () => {
+    vi.stubEnv("MCP_SWITCHBOARD_FORCE_APP_TOOLS", "1");
+    const { client } = await connect("codex");
+    const names = await listToolNames(client);
+    expect(names).toHaveLength(13);
+    expect(names.sort()).toEqual([...PUBLIC_TOOLS, ...APP_TOOLS].sort());
+    expect((await callOutcome(client, "app_get_state", {})).isError).toBe(false);
   });
 });

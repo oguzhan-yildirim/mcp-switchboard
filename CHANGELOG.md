@@ -4,6 +4,12 @@ All notable changes to **MCP Switchboard** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-16
+
+### Changed & Hardened
+- **Strict default-deny gating for internal `app_*` UI bridge tools:** Enabled the 8 `app_*` UI bridge tools (`app_get_state`, `app_refresh_inventory`, `app_save_profile`, `app_delete_profile`, `app_preview_apply`, `app_apply_profile`, `app_add_server`, `app_rollback_backup`) only when the client advertises MCP Apps UI support (`io.modelcontextprotocol/ui`), matches a known MCP App host (`antigravity` or `mcp-switchboard`), or sets `MCP_SWITCHBOARD_FORCE_APP_TOOLS=1`. Headless and terminal MCP clients now see only the 5 public tools — hiding mutating UI bridge tools and cutting per-turn tool schema token overhead.
+- **Polished MCP Tool Definitions (TDQS):** Added crisp titles, non-overlapping disambiguated descriptions, complete Zod parameter descriptions (formats, defaults, constraints), and accurate MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) across all 5 public tools and 8 `app_*` UI bridge tools.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added
