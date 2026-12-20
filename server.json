@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.oguzhan-yildirim/mcp-switchboard",
+  "description": "Manage MCP server profiles, token budgets, dry-run diffs, rollback backups, and cross-agent sync.",
+  "repository": {
+    "url": "https://github.com/oguzhan-yildirim/mcp-switchboard",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@oguzhan-yildirim/mcp-switchboard",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
