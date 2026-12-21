@@ -4,8 +4,6 @@
 
 <h1 align="center">MCP Switchboard</h1>
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-oguzhan-yildirim-mcp-switchboard-6be7e5fb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-oguzhan-yildirim-mcp-switchboard-6be7e5fb)
-
 <p align="center">
   <strong>Stop hand-editing JSON &amp; TOML files every time your MCP toolbelt bloats your context window.</strong><br/>
   One-click MCP server profiles, context-token budgeting, dry-run config diffs, automatic rollback backups, and cross-agent sync for <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, and <strong>Codex</strong>.
@@ -17,6 +15,7 @@
   <a href="https://www.npmjs.com/package/@oguzhan-yildirim/mcp-switchboard"><img src="https://img.shields.io/npm/v/@oguzhan-yildirim/mcp-switchboard?style=flat-square&color=cb3837&label=npm" alt="npm" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License" /></a>
   <a href="https://glama.ai/mcp/servers/oguzhan-yildirim/mcp-switchboard"><img src="https://glama.ai/mcp/servers/oguzhan-yildirim/mcp-switchboard/badges/score.svg" alt="MCP Switchboard on Glama" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-oguzhan-yildirim-mcp-switchboard-6be7e5fb"><img src="https://mcp-index.tensorblock.co/v1/servers/github-oguzhan-yildirim-mcp-switchboard-6be7e5fb/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
   <img src="https://img.shields.io/badge/MCP_App-SEP--1865-f59e0b?style=flat-square" alt="MCP App" />
   <img src="https://img.shields.io/badge/Node-%3E%3D20-34d399?style=flat-square" alt="Node 20+" />
 </p>
