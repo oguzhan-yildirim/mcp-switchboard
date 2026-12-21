@@ -4,6 +4,8 @@
 
 <h1 align="center">MCP Switchboard</h1>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-oguzhan-yildirim-mcp-switchboard-6be7e5fb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-oguzhan-yildirim-mcp-switchboard-6be7e5fb)
+
 <p align="center">
   <strong>Stop hand-editing JSON &amp; TOML files every time your MCP toolbelt bloats your context window.</strong><br/>
   One-click MCP server profiles, context-token budgeting, dry-run config diffs, automatic rollback backups, and cross-agent sync for <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, and <strong>Codex</strong>.
