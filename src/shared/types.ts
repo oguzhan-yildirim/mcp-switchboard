@@ -1,10 +1,11 @@
-export type AgentId = "antigravity" | "claude" | "cursor" | "codex";
+export type AgentId = "antigravity" | "claude" | "cursor" | "codex" | "rovo";
 
 export const ALL_AGENTS: readonly AgentId[] = [
   "antigravity",
   "claude",
   "cursor",
   "codex",
+  "rovo",
 ] as const;
 
 export const AGENT_LABELS: Record<AgentId, string> = {
@@ -12,6 +13,7 @@ export const AGENT_LABELS: Record<AgentId, string> = {
   claude: "Claude Code",
   cursor: "Cursor",
   codex: "Codex",
+  rovo: "Rovo CLI",
 };
 
 export type TransportType = "stdio" | "http" | "sse";

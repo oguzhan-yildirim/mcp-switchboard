@@ -5,6 +5,7 @@ import { getUiCapability } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
 import {
   AGENT_LABELS,
+  ALL_AGENTS,
   type AgentId,
   type ApplyPreviewResult,
   type SwitchboardStatePayload,
@@ -53,7 +54,7 @@ const APP_ONLY_META: Record<string, unknown> = {
   ui: { visibility: ["app"] },
 };
 
-const AgentIdEnum = z.enum(["antigravity", "claude", "cursor", "codex"]);
+const AgentIdEnum = z.enum(ALL_AGENTS);
 const ViewTabEnum = z.enum(["switchboard", "sync", "backups"]);
 const TransportEnum = z.enum(["stdio", "http", "sse"]);
 const ProfileIconEnum = z.enum(["zap", "layout", "database", "layers", "sliders"]);
@@ -303,7 +304,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
     {
       title: "List MCP Profiles & Inventory",
       description:
-        "Scan Antigravity, Claude Code, Cursor, and Codex MCP config files, index discovered servers into the local 0600 Server Library with all credentials masked, and list every saved profile with active status and estimated context-token weights. Call this first to discover valid profile IDs and library server IDs before preview_profile_switch, apply_mcp_profile, or sync_mcp_across_agents; use open_mcp_switchboard instead when the user asks to open the interactive UI panel.",
+        "Scan Antigravity, Claude Code, Cursor, Codex, and Rovo CLI MCP config files, index discovered servers into the local 0600 Server Library with all credentials masked, and list every saved profile with active status and estimated context-token weights. Call this first to discover valid profile IDs and library server IDs before preview_profile_switch, apply_mcp_profile, or sync_mcp_across_agents; use open_mcp_switchboard instead when the user asks to open the interactive UI panel.",
       inputSchema: {},
       annotations: {
         readOnlyHint: true,
@@ -345,7 +346,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
           .array(AgentIdEnum)
           .optional()
           .describe(
-            "Subset of target agents to evaluate: 'antigravity', 'claude', 'cursor', or 'codex'. Defaults to the profile's targetAgents, or all currently configured agents if omitted."
+            "Subset of target agents to evaluate: 'antigravity', 'claude', 'cursor', 'codex', or 'rovo'. Defaults to the profile's targetAgents, or all currently configured agents if omitted."
           ),
       },
       annotations: {
@@ -392,7 +393,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
           .array(AgentIdEnum)
           .optional()
           .describe(
-            "Target agents whose MCP configs will be updated: 'antigravity', 'claude', 'cursor', or 'codex'. Defaults to the profile's targetAgents, or all currently configured agents if omitted."
+            "Target agents whose MCP configs will be updated: 'antigravity', 'claude', 'cursor', 'codex', or 'rovo'. Defaults to the profile's targetAgents, or all currently configured agents if omitted."
           ),
         dryRun: z
           .boolean()
@@ -440,7 +441,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
     {
       title: "Sync MCP Servers Across Agents",
       description:
-        "Synchronize active MCP server configurations across Antigravity, Claude Code, Cursor, and Codex by mirroring a source agent ('mirror'), merging the union of all active servers ('union'), or pushing an explicit server list ('explicit'), saving an automatic rollback backup before writing. Use apply_mcp_profile instead when applying a saved named profile, and pass dryRun=true first to inspect the per-agent diff safely.",
+        "Synchronize active MCP server configurations across Antigravity, Claude Code, Cursor, Codex, and Rovo CLI by mirroring a source agent ('mirror'), merging the union of all active servers ('union'), or pushing an explicit server list ('explicit'), saving an automatic rollback backup before writing. Use apply_mcp_profile instead when applying a saved named profile, and pass dryRun=true first to inspect the per-agent diff safely.",
       inputSchema: {
         mode: z
           .enum(["mirror", "union", "explicit"])
@@ -449,13 +450,13 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
             "Sync strategy: 'mirror' copies sourceAgent's active servers to targets, 'union' merges all active servers across every agent, or 'explicit' applies enabledServers. Auto-inferred if omitted ('explicit' if enabledServers is provided, 'mirror' if sourceAgent is provided, else 'union')."
           ),
         sourceAgent: AgentIdEnum.optional().describe(
-          "Source agent whose active servers are copied when mode is 'mirror': 'antigravity' (default), 'claude', 'cursor', or 'codex'. Ignored in 'union' and 'explicit' modes."
+          "Source agent whose active servers are copied when mode is 'mirror': 'antigravity' (default), 'claude', 'cursor', 'codex', or 'rovo'. Ignored in 'union' and 'explicit' modes."
         ),
         targetAgents: z
           .array(AgentIdEnum)
           .optional()
           .describe(
-            "Destination agents to update: 'antigravity', 'claude', 'cursor', or 'codex'. Defaults to all agents other than sourceAgent in 'mirror' mode, or all 4 agents in 'union' and 'explicit' modes."
+            "Destination agents to update: 'antigravity', 'claude', 'cursor', 'codex', or 'rovo'. Defaults to all agents other than sourceAgent in 'mirror' mode, or all agents in 'union' and 'explicit' modes."
           ),
         enabledServers: z
           .array(z.string().min(1))
@@ -535,7 +536,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
     {
       title: "UI Refresh Inventory",
       description:
-        "Switchboard UI bridge only (never call from autonomous agents): re-scan all 4 agent config files and refresh Switchboard's local Server Library.",
+        "Switchboard UI bridge only (never call from autonomous agents): re-scan all agent config files and refresh Switchboard's local Server Library.",
       inputSchema: {},
       annotations: {
         readOnlyHint: true,
@@ -594,7 +595,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
           .array(AgentIdEnum)
           .optional()
           .describe(
-            "Target agents for this profile: 'antigravity', 'claude', 'cursor', or 'codex' (defaults to ['antigravity'])."
+            "Target agents for this profile: 'antigravity', 'claude', 'cursor', 'codex', or 'rovo' (defaults to ['antigravity'])."
           ),
         icon: ProfileIconEnum.optional().describe(
           "UI badge icon: 'zap', 'layout', 'database', 'layers', or 'sliders' (defaults to 'sliders')."
@@ -681,7 +682,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
           .array(AgentIdEnum)
           .optional()
           .describe(
-            "Optional subset of target agents to evaluate: 'antigravity', 'claude', 'cursor', or 'codex'."
+            "Optional subset of target agents to evaluate: 'antigravity', 'claude', 'cursor', 'codex', or 'rovo'."
           ),
       },
       annotations: {
@@ -726,7 +727,7 @@ export function createSwitchboardServer(options: CreateSwitchboardServerOptions)
           .array(AgentIdEnum)
           .optional()
           .describe(
-            "Optional target agents to update: 'antigravity', 'claude', 'cursor', or 'codex'."
+            "Optional target agents to update: 'antigravity', 'claude', 'cursor', 'codex', or 'rovo'."
           ),
         reason: z
           .string()

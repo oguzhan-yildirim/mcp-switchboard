@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Stop hand-editing JSON &amp; TOML files every time your MCP toolbelt bloats your context window.</strong><br/>
-  One-click MCP server profiles, context-token budgeting, dry-run config diffs, automatic rollback backups, and cross-agent sync for <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, and <strong>Codex</strong>.
+  One-click MCP server profiles, context-token budgeting, dry-run config diffs, automatic rollback backups, and cross-agent sync for <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Codex</strong>, and <strong>Rovo CLI</strong>.
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 ## Why MCP Switchboard?
 
-Every MCP server you leave enabled injects its tool schemas into every single LLM turn. Keep 12 servers turned on across GitHub, Playwright, Supabase, Figma, Stripe, Docker, and Slack, and you burn **25,000+ context tokens** before you even type a prompt — while juggling four incompatible config formats across your editors.
+Every MCP server you leave enabled injects its tool schemas into every single LLM turn. Keep 12 servers turned on across GitHub, Playwright, Supabase, Figma, Stripe, Docker, and Slack, and you burn **25,000+ context tokens** before you even type a prompt — while juggling different config formats across your editors.
 
 Disabling a server manually usually means deleting JSON blocks and hoping you remember the exact `command`, `args`, and `env` keys next week.
 
@@ -38,6 +38,7 @@ Disabling a server manually usually means deleting JSON blocks and hoping you re
   - **Antigravity**: `~/.gemini/config/mcp_config.json` *(never touches `~/.gemini/config/config.json`)*
   - **Claude Code**: `~/.claude.json` *(preserves all non-MCP keys safely)*
   - **Cursor**: `~/.cursor/mcp.json`
+  - **[Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta)**: `~/.rovo/mcp.json` (target `rovo`). Switchboard reads the default file and writes explicit `stdio`, `http`, or `sse` transports. It does not read custom paths or disabled server signatures from `~/.rovo/config.yml`.
   - **Codex**: `~/.codex/config.toml` *(clean `[mcp_servers.<name>]` TOML section sync)*
   - Every discovered server is stored in Switchboard's local `library.json` (`0600`), so toggling a server **OFF** never loses its configuration.
 - **Smart Profiles & Context Budgeting** — Ships with auto-tagged starter templates (**Minimal / Fast**, **Frontend Web**, **Backend & Data**, **Full Stack**) plus unlimited custom profiles with estimated context-token overhead per server and profile.
@@ -52,7 +53,7 @@ Disabling a server manually usually means deleting JSON blocks and hoping you re
 
 ```mermaid
 flowchart LR
-  Host["Antigravity / Claude / Cursor / Codex"] <-->|MCP stdio| Server["MCP Switchboard Server"]
+  Host["Antigravity / Claude / Cursor / Codex / Rovo CLI"] <-->|MCP stdio| Server["MCP Switchboard Server"]
   Host <-->|ui://mcp-switchboard/app.html| UI["Tactile React MCP App"]
   UI <-->|app.callServerTool| Server
   Server --> Inventory["Multi-Agent Inventory & Secret Masker"]
@@ -62,6 +63,7 @@ flowchart LR
   Profiles <--> AGY["~/.gemini/config/mcp_config.json"]
   Profiles <--> CLAUDE["~/.claude.json (safe merge)"]
   Profiles <--> CURSOR["~/.cursor/mcp.json"]
+  Profiles <--> ROVO["~/.rovo/mcp.json"]
   Profiles <--> CODEX["~/.codex/config.toml (TOML sync)"]
 ```
 
@@ -124,7 +126,7 @@ Or point directly to your local build:
 ### 3. Standalone CLI
 
 ```bash
-# Inspect live inventory across Antigravity, Claude Code, Cursor, and Codex
+# Inspect live inventory across Antigravity, Claude Code, Cursor, Codex, and Rovo CLI
 node dist/server.js status
 
 # List all profiles and estimated token weights
@@ -151,7 +153,7 @@ node dist/server.js backups restore <backup-id>
 | `list_mcp_profiles` | Lists profiles, discovered library servers (secrets masked), active servers per agent, and token estimates. |
 | `preview_profile_switch` | Runs a dry-run diff preview (`+ added`, `- disabled`, `~ updated`, `= unchanged`) and estimates token-overhead delta. |
 | `apply_mcp_profile` | Atomically applies a profile or custom server list to selected agents with automatic timestamped rollback backup. |
-| `sync_mcp_across_agents` | Mirrors a source agent, syncs the union, or applies an explicit server set across Antigravity, Claude Code, Cursor, and Codex. |
+| `sync_mcp_across_agents` | Mirrors a source agent, syncs the union, or applies an explicit server set across Antigravity, Claude Code, Cursor, Codex, and Rovo CLI. |
 
 ---
 

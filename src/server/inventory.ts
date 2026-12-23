@@ -258,7 +258,7 @@ function serializeJsonServerEntry(agent: AgentId, def: McpServerDefinition): Rec
     const preferredUrlKey =
       agent === "antigravity" && def.extra?.__urlKey === "serverUrl"
         ? "serverUrl"
-        : def.extra?.__urlKey === "httpUrl"
+        : agent !== "rovo" && def.extra?.__urlKey === "httpUrl"
           ? "httpUrl"
           : "url";
     out[preferredUrlKey] = def.url;
@@ -286,6 +286,7 @@ function serializeJsonServerEntry(agent: AgentId, def: McpServerDefinition): Rec
       }
     }
   }
+  if (agent === "rovo") out.transport = inferTransport(def);
   return out;
 }
 
@@ -407,6 +408,7 @@ export class McpInventory {
         path.join(this.homeDir, ".gemini", "config", "mcp_config.json"),
       claude: options.agentPaths?.claude ?? path.join(this.homeDir, ".claude.json"),
       cursor: options.agentPaths?.cursor ?? path.join(this.homeDir, ".cursor", "mcp.json"),
+      rovo: options.agentPaths?.rovo ?? path.join(this.homeDir, ".rovo", "mcp.json"),
       codex: options.agentPaths?.codex ?? path.join(this.homeDir, ".codex", "config.toml"),
     };
 
@@ -485,6 +487,7 @@ export class McpInventory {
       claude: this.readAgentConfig("claude"),
       cursor: this.readAgentConfig("cursor"),
       codex: this.readAgentConfig("codex"),
+      rovo: this.readAgentConfig("rovo"),
     };
   }
 
@@ -513,7 +516,7 @@ export class McpInventory {
   }
 
   /**
-   * Scans all 4 agent configs and merges every discovered server into Switchboard's local
+   * Scans all agent configs and merges every discovered server into Switchboard's local
    * `library.json` (mode 0600) so toggling a server OFF never loses its configuration.
    */
   scanAndSyncLibrary(): {

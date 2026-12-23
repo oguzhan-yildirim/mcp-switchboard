@@ -24,7 +24,7 @@ export const CrossAgentSyncView: React.FC<CrossAgentSyncViewProps> = ({
   onPreviewSync,
 }) => {
   const [sourceAgent, setSourceAgent] = useState<AgentId>("antigravity");
-  const [destAgents, setDestAgents] = useState<AgentId[]>(["claude", "cursor", "codex"]);
+  const [destAgents, setDestAgents] = useState<AgentId[]>(() => ALL_AGENTS.filter((a) => a !== sourceAgent));
 
   const toggleDest = (agent: AgentId) => {
     setDestAgents((prev) =>
@@ -54,7 +54,7 @@ export const CrossAgentSyncView: React.FC<CrossAgentSyncViewProps> = ({
       new Set(agents.flatMap((a) => a.activeServers))
     ).sort((a, b) => a.localeCompare(b));
     onPreviewSync({
-      profileName: "Union Sync Across All 4 Agents",
+      profileName: "Union Sync Across All Agents",
       enabledServers: unionIds,
       targetAgents: [...ALL_AGENTS],
     });
@@ -121,7 +121,7 @@ export const CrossAgentSyncView: React.FC<CrossAgentSyncViewProps> = ({
             <RefreshCw size={13} /> Preview Mirror Sync
           </button>
           <button type="button" className="sb-btn" onClick={handleUnionSync}>
-            <GitMerge size={13} /> Sync Union to All 4
+            <GitMerge size={13} /> Sync Union to All {ALL_AGENTS.length}
           </button>
         </div>
       </div>
@@ -129,7 +129,7 @@ export const CrossAgentSyncView: React.FC<CrossAgentSyncViewProps> = ({
       {servers.length === 0 ? (
         <div className="sb-empty">
           <Layers size={24} />
-          <span>No MCP servers discovered yet across Antigravity, Claude Code, Cursor, or Codex.</span>
+          <span>No MCP servers discovered yet across Antigravity, Claude Code, Cursor, Codex, or Rovo CLI.</span>
         </div>
       ) : (
         <div className="sb-table-wrap">

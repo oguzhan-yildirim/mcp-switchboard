@@ -190,7 +190,7 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
       // Preview, Apply, and Rollback over MCP protocol
       const previewRes = await client.callTool({
         name: "preview_profile_switch",
-        arguments: { profile: "minimal-fast", targetAgents: ["antigravity", "claude"] },
+        arguments: { profile: "minimal-fast", targetAgents: ["antigravity", "claude", "rovo"] },
       });
       expect(previewRes.isError).toBeFalsy();
 
@@ -272,8 +272,10 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
       expect(profilesOut).toContain("Minimal / Fast");
       expect(profilesOut).toContain("Full Stack");
 
-      const previewOut = run(["preview", "minimal-fast", "--targets=antigravity,claude"]);
+      const previewOut = run(["preview", "minimal-fast", "--targets=antigravity,claude,rovo"]);
       expect(previewOut).toContain("Dry-Run Preview");
+      expect(previewOut).toContain("[Rovo CLI]");
+      expect(fs.existsSync(path.join(homeDir, ".rovo"))).toBe(false);
 
       const applyOut = run(["apply", "minimal-fast", "--targets=antigravity"]);
       expect(applyOut).toContain("Backup saved:");

@@ -382,6 +382,42 @@ describe("Multi-Agent Inventory, Safety Guards, Profiles, Diff, Atomic Apply & R
     expect(postRollbackScan.scans.cursor.active.figma).toBeDefined();
   });
 
+  it("previews, syncs and rolls back Rovo CLI servers with explicit transports", () => {
+    const { homeDir, dataDir } = makeSandbox();
+    const inventory = new McpInventory({ homeDir, dataDir });
+    const engine = new ProfilesEngine(inventory);
+    const config = path.join(homeDir, ".rovo", "mcp.json");
+    const stream = { url: "https://example.com/events", transport: "sse", enable_instructions: false };
+    const original = JSON.stringify({ other: true, mcpServers: { stream } });
+    fs.mkdirSync(path.dirname(config), { recursive: true });
+    fs.writeFileSync(config, original);
+    const local = { command: "node", args: ["server.js"], env: { MODE: "test" } };
+    const headers = { Authorization: "Bearer exampleSecret1234" };
+    fs.writeFileSync(path.join(homeDir, ".claude.json"), JSON.stringify({
+      mcpServers: { local, remote: { httpUrl: "https://example.com/mcp", headers } },
+    }));
+
+    const scan = inventory.scanAndSyncLibrary();
+    expect(scan.scans.rovo.active.stream.transport).toBe("sse");
+    expect(JSON.stringify(scan.servers)).not.toContain("exampleSecret1234");
+    const preview = engine.syncAcrossAgents({ mode: "union", targetAgents: ["rovo"], dryRun: true });
+    expect(preview.preview.totalAdded).toBe(2);
+    expect(fs.readFileSync(config, "utf8")).toBe(original);
+
+    const result = engine.syncAcrossAgents({ mode: "union", targetAgents: ["rovo"], dryRun: false });
+    expect(result.execution?.appliedAgents).toEqual(["rovo"]);
+    expect(JSON.parse(fs.readFileSync(config, "utf8"))).toEqual({
+      other: true,
+      mcpServers: {
+        stream,
+        local: { ...local, transport: "stdio" },
+        remote: { url: "https://example.com/mcp", transport: "http", headers },
+      },
+    });
+    expect(engine.rollbackBackup(result.execution!.backupId!).ok).toBe(true);
+    expect(fs.readFileSync(config, "utf8")).toBe(original);
+  });
+
   it("supports cross-agent mirror and union sync with dryRun and live apply", () => {
     const { homeDir, dataDir } = makeSandbox();
     seedMultiAgentFixtures(homeDir);
