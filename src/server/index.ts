@@ -76,7 +76,7 @@ mcp-switchboard v${VERSION} — Multi-agent MCP profiles, context budgets, dry-r
 
 Usage:
   mcp-switchboard                                           Start MCP stdio server (default)
-  mcp-switchboard status                                    Show live inventory across Antigravity, Claude, Cursor, Codex
+  mcp-switchboard status                                    Show live inventory across Antigravity, Claude, Cursor, Codex, Rovo CLI
   mcp-switchboard profiles                                  List saved MCP profiles and estimated token budgets
   mcp-switchboard preview <profile> [--targets=...]         Dry-run diff preview before modifying any config
   mcp-switchboard apply <profile> [--targets=...]           Atomically apply profile with automatic rollback backup
@@ -84,7 +84,7 @@ Usage:
   mcp-switchboard backups restore <backup-id>               Restore a previous backup snapshot atomically
 
 Options:
-  --targets=<agents>   Comma-separated agents: antigravity,claude,cursor,codex
+  --targets=<agents>   Comma-separated agents: antigravity,claude,cursor,codex,rovo
   --data-dir=<path>    Persistent library/profiles/backups dir (default: ~/.mcp-switchboard)
   --home=<path>        Override home directory for config discovery (useful for testing)
   --app-html=<path>    Custom path to built MCP App HTML
@@ -169,7 +169,7 @@ async function runCli(
     case "preview": {
       const profileName = positionals[0];
       if (!profileName) {
-        console.error("Usage: mcp-switchboard preview <profile> [--targets=antigravity,claude,cursor,codex]");
+        console.error("Usage: mcp-switchboard preview <profile> [--targets=antigravity,claude,cursor,codex,rovo]");
         process.exit(1);
       }
       const targetAgents = parseTargetsFlag(flags.targets);
@@ -207,7 +207,7 @@ async function runCli(
     case "apply": {
       const profileName = positionals[0];
       if (!profileName) {
-        console.error("Usage: mcp-switchboard apply <profile> [--targets=antigravity,claude,cursor,codex]");
+        console.error("Usage: mcp-switchboard apply <profile> [--targets=antigravity,claude,cursor,codex,rovo]");
         process.exit(1);
       }
       const targetAgents = parseTargetsFlag(flags.targets);

@@ -209,7 +209,7 @@ export const AppView: React.FC = () => {
         const payload = await callTool<SwitchboardStatePayload>(toolName, {});
         hydrateState(payload, resetStaging);
         if (isRefresh) {
-          showToast(`Scanned ${payload.servers.length} MCP server(s) across 4 agents.`);
+          showToast(`Scanned ${payload.servers.length} MCP server(s) across ${ALL_AGENTS.length} agents.`);
         }
       } catch (err) {
         setBannerError(err instanceof Error ? err.message : String(err));
@@ -517,7 +517,7 @@ export const AppView: React.FC = () => {
               <h1 className="sb-brand-title">MCP Switchboard</h1>
               <p className="sb-brand-sub">
                 {servers.length} library server{servers.length === 1 ? "" : "s"} ·{" "}
-                {configuredAgentCount}/4 agents detected
+                {configuredAgentCount}/{ALL_AGENTS.length} agents detected
               </p>
             </div>
           </div>
@@ -542,7 +542,7 @@ export const AppView: React.FC = () => {
               className="sb-btn"
               onClick={() => void fetchState(false, true)}
               disabled={refreshing}
-              title="Re-scan Antigravity, Claude Code, Cursor, and Codex configs"
+              title="Re-scan Antigravity, Claude Code, Cursor, Codex, and Rovo CLI configs"
             >
               <RefreshCw size={13} className={refreshing ? "sb-spin" : ""} />
               Scan
@@ -594,7 +594,7 @@ export const AppView: React.FC = () => {
         {loading ? (
           <div className="sb-empty">
             <Loader2 size={24} className="sb-spin" />
-            <span>Scanning MCP configs across Antigravity, Claude Code, Cursor, and Codex…</span>
+            <span>Scanning MCP configs across Antigravity, Claude Code, Cursor, Codex, and Rovo CLI…</span>
           </div>
         ) : activeTab === "sync" ? (
           <CrossAgentSyncView
@@ -839,7 +839,7 @@ export const AppView: React.FC = () => {
                   </div>
                   <span>
                     {servers.length === 0
-                      ? "Add your first MCP server to Switchboard's local Library, or configure one in Antigravity, Claude Code, Cursor, or Codex and click Scan."
+                      ? "Add your first MCP server to Switchboard's local Library, or configure one in Antigravity, Claude Code, Cursor, Codex, or Rovo CLI and click Scan."
                       : "Try clearing the search query or tag filter."}
                   </span>
                   {servers.length === 0 && (

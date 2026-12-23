@@ -4,13 +4,13 @@ description: >-
   Manage MCP server profiles, toggle MCP servers without losing configurations,
   estimate context-token overhead, preview dry-run diffs, apply atomically with
   automatic rollback backups, and sync MCP servers across Antigravity, Claude Code,
-  Cursor, and Codex. Use whenever the user wants to inspect, switch, profile, trim,
+  Cursor, Codex, and Rovo CLI. Use whenever the user wants to inspect, switch, profile, trim,
   back up, roll back, or synchronize MCP servers across AI coding agents.
 ---
 
 # MCP Switchboard
 
-Use the `mcp-switchboard` MCP tools to help users manage their MCP server configurations cleanly across **Antigravity** (`~/.gemini/config/mcp_config.json`), **Claude Code** (`~/.claude.json`), **Cursor** (`~/.cursor/mcp.json`), and **Codex** (`~/.codex/config.toml`).
+Use the `mcp-switchboard` MCP tools to help users manage their MCP server configurations cleanly across **Antigravity** (`~/.gemini/config/mcp_config.json`), **Claude Code** (`~/.claude.json`), **Cursor** (`~/.cursor/mcp.json`), **Codex** (`~/.codex/config.toml`), and **Rovo CLI** (`~/.rovo/mcp.json`).
 
 ## Available MCP Tools
 
@@ -18,7 +18,7 @@ Use the `mcp-switchboard` MCP tools to help users manage their MCP server config
 2. **`list_mcp_profiles`** — Lists all profiles (starter templates + custom profiles), discovered library servers (with secrets safely masked), active servers per agent, and estimated context-token overhead.
 3. **`preview_profile_switch`** — Runs a dry-run diff preview for switching to a profile or custom server set across chosen target agents, reporting exact `+ added`, `- disabled`, `~ updated`, `= unchanged` changes and token-overhead delta without modifying disk.
 4. **`apply_mcp_profile`** — Atomically applies a profile or custom server selection to target agent configs after creating a timestamped rollback backup. Supports `dryRun: true` as well.
-5. **`sync_mcp_across_agents`** — Synchronizes MCP servers across Antigravity, Claude Code, Cursor, and Codex (by mirroring a source agent, computing the union, or applying an explicit server list), with optional `dryRun` preview and automatic rollback backup.
+5. **`sync_mcp_across_agents`** — Synchronizes MCP servers across Antigravity, Claude Code, Cursor, Codex, and Rovo CLI (by mirroring a source agent, computing the union, or applying an explicit server list), with optional `dryRun` preview and automatic rollback backup.
 
 ## Recommended Workflow & Guardrails
 
