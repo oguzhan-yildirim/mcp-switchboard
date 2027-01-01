@@ -14,7 +14,7 @@ import { McpInventory } from "./inventory.js";
 import { ProfilesEngine } from "./profiles.js";
 import { formatMaskedEnvBadge } from "./secrets.js";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.1.1";
 export const APP_URI = "ui://mcp-switchboard/app.html";
 export const APP_MIME_TYPE = "text/html;profile=mcp-app";
 

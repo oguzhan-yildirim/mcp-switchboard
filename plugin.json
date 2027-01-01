@@ -1,7 +1,7 @@
 {
   "name": "mcp-switchboard",
   "displayName": "MCP Switchboard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manage MCP server profiles, monitor context-token overhead, preview dry-run config diffs, roll back safely, and sync MCP servers across Antigravity, Claude Code, Cursor, Codex, and Rovo CLI.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

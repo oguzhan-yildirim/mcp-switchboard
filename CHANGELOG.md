@@ -4,6 +4,11 @@ All notable changes to **MCP Switchboard** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2027-01-01
+
+### Fixed
+- **Official MCP Registry npm verification:** Added `"mcpName": "io.github.oguzhan-yildirim/mcp-switchboard"` to `package.json` so `mcp-publisher publish` passes npm package ownership validation on `https://registry.modelcontextprotocol.io`.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added
