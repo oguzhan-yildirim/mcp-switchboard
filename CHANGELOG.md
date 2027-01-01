@@ -4,10 +4,13 @@ All notable changes to **MCP Switchboard** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2027-01-01
 
 ### Added
-- Rovo CLI as a profile and sync target (`rovo`) using `~/.rovo/mcp.json`.
+- **Rovo CLI profile & sync target (`rovo`)** by [@sraizada42](https://github.com/sraizada42) ([#10](https://github.com/oguzhan-yildirim/mcp-switchboard/pull/10)): Discovers, previews, applies, backs up, and syncs MCP servers in `~/.rovo/mcp.json`, preserving explicit `transport` fields and normalizing `httpUrl` to `url`.
+
+### Changed
+- **Dependencies**: Updated `@modelcontextprotocol/ext-apps` (`2.2.0`), `@modelcontextprotocol/sdk` (`1.32.3`), `esbuild` (`0.28.2`), `lucide-react` (`0.577.0`), and TypeScript types ([#11](https://github.com/oguzhan-yildirim/mcp-switchboard/pull/11)).
 
 ## [1.0.1] - 2026-12-20
 

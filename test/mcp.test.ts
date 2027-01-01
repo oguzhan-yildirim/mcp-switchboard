@@ -260,7 +260,7 @@ describe("MCP Switchboard Server, MCP App Protocol & CLI E2E", () => {
       );
 
     try {
-      expect(run(["--version"]).trim()).toBe("1.0.1");
+      expect(run(["--version"]).trim()).toBe("1.1.0");
       expect(run(["--help"])).toContain("mcp-switchboard");
 
       const statusOut = run(["status"]);
